@@ -32,7 +32,7 @@ import org.apache.maven.artifact.repository.ArtifactRepositoryFactory;
 import org.apache.maven.artifact.repository.ArtifactRepositoryPolicy;
 import org.apache.maven.artifact.repository.layout.ArtifactRepositoryLayout;
 import org.apache.maven.artifact.resolver.ArtifactResolver;
-import org.apache.maven.execution.RuntimeInformation;
+import org.apache.maven.rtinfo.RuntimeInformation;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.codehaus.plexus.util.FileUtils;
@@ -165,7 +165,7 @@ public class MyMojo extends AbstractMojo {
             touchFile.getParentFile().mkdirs();
             w = new FileWriter(touchFile);
 
-            w.write(runtimeInformation.getApplicationVersion().toString());
+            w.write(runtimeInformation.getMavenVersion());
             w.write(LS);
             w.write(System.getProperty("java.version"));
             w.write(LS);

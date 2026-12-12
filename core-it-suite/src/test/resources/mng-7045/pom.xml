@@ -9,6 +9,10 @@
   <name>Maven Integration Test :: MNG-7045</name>
   <description>Runs a Groovy script which refers some CDI 2.0 code. The script fails if Maven would leak CDI API 1.0.</description>
 
+  <properties>
+    <groovyVersion>4.0.33</groovyVersion>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>org.apache.geronimo.specs</groupId>
@@ -43,13 +47,13 @@ javax.enterprise.inject.Instance.class.getDeclaredMethod("stream")]]></script>
           <dependency>
             <groupId>org.apache.groovy</groupId>
             <artifactId>groovy-ant</artifactId>
-            <version>4.0.33</version>
+            <version>${groovyVersion}</version>
             <scope>runtime</scope>
           </dependency>
           <dependency>
             <groupId>org.apache.groovy</groupId>
             <artifactId>groovy</artifactId>
-            <version>4.0.33</version>
+            <version>${groovyVersion}</version>
             <scope>runtime</scope>
           </dependency>
         </dependencies>
@@ -65,4 +69,16 @@ javax.enterprise.inject.Instance.class.getDeclaredMethod("stream")]]></script>
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <!-- Groovy 4.0.x cannot read JDK 28 class files (GROOVY-12438); Groovy 5 needs Java 11 -->
+    <profile>
+      <id>groovy5</id>
+      <activation>
+        <jdk>[11,)</jdk>
+      </activation>
+      <properties>
+        <groovyVersion>5.1.4</groovyVersion>
+      </properties>
+    </profile>
+  </profiles>
 </project>

@@ -54,8 +54,8 @@ under the License.
     <url>https://ci-builds.apache.org/job/Maven/job/maven-box/job/maven/</url>
   </ciManagement>
   <issueManagement>
-    <system>jira</system>
-    <url>https://issues.apache.org/jira/browse/MNG</url>
+    <system>GitHub</system>
+    <url>https://github.com/apache/maven/issues</url>
   </issueManagement>
   <distributionManagement>
     <site>

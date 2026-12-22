@@ -122,6 +122,7 @@ public class TestSuiteOrdering implements ClassOrderer {
          * a fail fast technique as well.
          */
 
+        suite.addTestSuite(MavenITgh14185CoreExtensionLookupTest.class);
         suite.addTestSuite(MavenITgh11969ColorAlwaysTest.class);
         suite.addTestSuite(MavenITgh12668ExtensionDebugLevel.class);
         suite.addTestSuite(MavenITgh12288SettingsProfileAetherPropertiesTest.class);

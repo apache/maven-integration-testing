@@ -7,6 +7,12 @@ github:
     maven-4.x:  { }
     maven-3.10.x:  { }
     maven-3.9.x:  { }
+  rulesets:
+    - name: "Archive Tags Protection"
+      type: tag
+      branches:
+        includes:
+          - "archive/*"
   pull_requests:
     del_branch_on_merge: true
   labels:
